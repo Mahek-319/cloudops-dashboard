@@ -6,10 +6,53 @@ function AuthScreen() {
   const [mode, setMode] = useState('register')
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    setMessage('Backend authentication is not connected yet. Your details have not been saved.')
+    setMessage('')
+    setLoading(true)
+
+    const formData = new FormData(event.currentTarget)
+
+    const payload = {
+      email: formData.get('email'),
+      password: formData.get('password'),
+    }
+
+    if (mode === 'register') {
+      payload.fullName = formData.get('fullName')
+    }
+
+    const endpoint =
+      mode === 'register'
+        ? '/api/auth/register'
+        : '/api/auth/login'
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        setMessage(data.error || 'Something went wrong.')
+        return
+      }
+
+      sessionStorage.setItem('cloudops_token', data.token)
+
+      window.location.assign('/?preview=project')
+    } catch (error) {
+      setMessage('Unable to connect to the server. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -72,6 +115,8 @@ function AuthScreen() {
                   type="text"
                   placeholder="Enter your full name"
                   autoComplete="name"
+                  minLength={2}
+                  maxLength={100}
                   required
                 />
               </div>
@@ -100,7 +145,8 @@ function AuthScreen() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-                  minLength={8}
+                  minLength={mode === 'register' ? 8 : undefined}
+                  maxLength={72}
                   required
                 />
                 <button
@@ -117,12 +163,22 @@ function AuthScreen() {
             </div>
 
             {message && (
-              <div className="auth-message" role="status">{message}</div>
+              <div className="auth-message" role="alert">
+                {message}
+              </div>
             )}
 
-            <button className="primary-button auth-submit" type="submit">
-              {mode === 'register' ? 'Create account' : 'Sign in'}
-              <span>→</span>
+            <button
+              className="primary-button auth-submit"
+              type="submit"
+              disabled={loading}
+            >
+              {loading
+                ? 'Please wait...'
+                : mode === 'register'
+                  ? 'Create account'
+                  : 'Sign in'}
+              {!loading && <span>→</span>}
             </button>
           </form>
 
@@ -134,6 +190,7 @@ function AuthScreen() {
               onClick={() => {
                 setMode(mode === 'register' ? 'login' : 'register')
                 setMessage('')
+                setShowPassword(false)
               }}
             >
               {mode === 'register' ? 'Sign in' : 'Create account'}
@@ -151,6 +208,7 @@ function AuthScreen() {
 
 function App() {
   const preview = new URLSearchParams(window.location.search).get('preview')
+
   return preview === 'project' ? <CreateProject /> : <AuthScreen />
 }
 

@@ -5,6 +5,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const authRoutes = require('./routes/auth');
+const projectRoutes = require('./routes/projects');
 const authenticateToken = require('./middleware/auth');
 
 const app = express();
@@ -26,6 +27,7 @@ app.use(rateLimit({
 }));
 
 app.use('/api/auth', authRoutes);
+app.use('/api/projects', projectRoutes);
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({

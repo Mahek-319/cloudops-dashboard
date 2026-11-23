@@ -7,8 +7,9 @@ function CreateProject() {
   const [region, setRegion] = useState('ap-south-1')
   const [repository, setRepository] = useState('')
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
 
@@ -17,12 +18,56 @@ function CreateProject() {
       return
     }
 
-    if (repository && !/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(repository.trim())) {
+    if (
+      repository &&
+      !/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(repository.trim())
+    ) {
       setError('Enter a valid GitHub repository URL.')
       return
     }
 
-    setStep(2)
+    const token = sessionStorage.getItem('cloudops_token')
+
+    if (!token) {
+      setError('Authentication session not found. Please sign in again.')
+      return
+    }
+
+    setSaving(true)
+
+    try {
+      const response = await fetch('/api/projects', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: projectName.trim(),
+          description: description.trim(),
+          awsRegion: region,
+          githubRepoUrl: repository.trim(),
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        setError(data.error || 'Unable to create project.')
+        return
+      }
+
+      sessionStorage.setItem(
+        'cloudops_project',
+        JSON.stringify(data.project)
+      )
+
+      setStep(2)
+    } catch (error) {
+      setError('Unable to connect to the server. Please try again.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -59,7 +104,9 @@ function CreateProject() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="projectName">Project name *</label>
+              <label className="form-label" htmlFor="projectName">
+                Project name *
+              </label>
               <input
                 className="form-input"
                 id="projectName"
@@ -73,7 +120,9 @@ function CreateProject() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="description">Project description</label>
+              <label className="form-label" htmlFor="description">
+                Project description
+              </label>
               <textarea
                 className="form-textarea"
                 id="description"
@@ -85,7 +134,9 @@ function CreateProject() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="region">AWS region *</label>
+              <label className="form-label" htmlFor="region">
+                AWS region *
+              </label>
               <select
                 className="form-select"
                 id="region"
@@ -101,7 +152,9 @@ function CreateProject() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="repository">GitHub repository URL</label>
+              <label className="form-label" htmlFor="repository">
+                GitHub repository URL
+              </label>
               <input
                 className="form-input"
                 id="repository"
@@ -118,11 +171,20 @@ function CreateProject() {
               Never enter AWS access keys or passwords here. We will use secure AWS IAM authentication.
             </div>
 
-            {error && <div className="auth-message" role="alert">{error}</div>}
+            {error && (
+              <div className="auth-message" role="alert">
+                {error}
+              </div>
+            )}
 
             <div className="onboarding-actions">
-              <button className="primary-button" type="submit">
-                Continue <span>→</span>
+              <button
+                className="primary-button"
+                type="submit"
+                disabled={saving}
+              >
+                {saving ? 'Saving project...' : 'Continue'}
+                {!saving && <span> →</span>}
               </button>
             </div>
           </form>
