@@ -23,18 +23,33 @@ const projectSchema = z.object({
   ]).optional().default('')
 });
 
-router.post('/', authenticateToken, async (req, res) => {
+// GET: Fetch the logged-in user's project
+router.get('/', authenticateToken, async (req, res) => {
   try {
-	      const existingProject = await pool.query(
-      'SELECT id FROM projects WHERE user_id = $1 LIMIT 1',
+    const result = await pool.query(
+      `SELECT id, user_id, name, description,
+              aws_region, github_repo_url, created_at
+       FROM projects
+       WHERE user_id = $1
+       LIMIT 1`,
       [req.user.userId]
     );
 
-    if (existingProject.rowCount > 0) {
-      return res.status(409).json({
-        error: 'You already have a project. Only one project is allowed per account.'
-      });
-    }
+    return res.status(200).json({
+      project: result.rows[0] || null
+    });
+  } catch (error) {
+    console.error('Project retrieval error:', error.message);
+
+    return res.status(500).json({
+      error: 'Unable to retrieve project.'
+    });
+  }
+});
+
+// POST: Create a project
+router.post('/', authenticateToken, async (req, res) => {
+  try {
     const validation = projectSchema.safeParse(req.body);
 
     if (!validation.success) {
@@ -44,6 +59,17 @@ router.post('/', authenticateToken, async (req, res) => {
           field: issue.path.join('.'),
           message: issue.message
         }))
+      });
+    }
+
+    const existingProject = await pool.query(
+      'SELECT id FROM projects WHERE user_id = $1 LIMIT 1',
+      [req.user.userId]
+    );
+
+    if (existingProject.rowCount > 0) {
+      return res.status(409).json({
+        error: 'You already have a project. Only one project is allowed per account.'
       });
     }
 
@@ -69,7 +95,6 @@ router.post('/', authenticateToken, async (req, res) => {
       message: 'Project created successfully.',
       project: result.rows[0]
     });
-
   } catch (error) {
     console.error('Project creation error:', error.message);
 

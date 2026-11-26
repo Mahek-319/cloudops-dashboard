@@ -21,6 +21,8 @@ const authenticateToken = (req, res, next) => {
 
     next();
   } catch (error) {
+     console.error('JWT verification failed:', error.name, error.message);
+
     return res.status(401).json({
       error: 'Invalid or expired authentication token.'
     });
