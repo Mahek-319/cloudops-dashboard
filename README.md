@@ -1,7 +1,4 @@
-<!--
-  CloudOps Dashboard
-  Documentation reflects the code currently present on the main branch.
--->
+
 ![CloudOps Dashboard Banner](cloudops-banner.gif)
 
 ---
