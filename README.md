@@ -3,7 +3,7 @@
   Documentation reflects the code currently present on the main branch.
 -->
 
-<h1 align="center">☁️ CloudOps Dashboard</h1>
+<h1 align="center"> CloudOps Dashboard</h1>
 
 <h3 align="center">Your AWS infrastructure. One clear view.</h3>
 
