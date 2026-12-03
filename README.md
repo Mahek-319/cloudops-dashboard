@@ -9,19 +9,28 @@
 
 ### Your AWS infrastructure. One clear view.
 
-A full-stack cloud workspace for managing project configuration and viewing AWS EC2 infrastructure through a clean, authenticated dashboard.
+<p align="center">
+  A full-stack cloud workspace to manage project settings<br />
+  and view AWS EC2 infrastructure from one dashboard.
+</p>
 
-<br />
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22" />
+  <img src="https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white" alt="Express 5" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/AWS-EC2%20Integration-FF9900?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS EC2 integration" />
+</p>
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-EC2%20Integration-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
-
-<br />
-
-[✨ Features](#-features) · [🏗️ Architecture](#️-architecture) · [🚀 Setup](#-getting-started) · [🔐 Security](#-security) · [🗺️ Roadmap](#️-roadmap)
+<p align="center">
+  <a href="#-features">✨ Features</a> ·
+  <a href="#-architecture">🏗️ Architecture</a> ·
+  <a href="#-getting-started">🚀 Setup</a><br />
+  <a href="#-security">🔐 Security</a> ·
+  <a href="#️-roadmap">🗺️ Roadmap</a>
+</p>
 
 </div>
 
