@@ -1,6 +1,5 @@
 
 ![CloudOps Dashboard Banner](cloudops-banner.gif)
-
 ---
 
 ## 📌 Overview
