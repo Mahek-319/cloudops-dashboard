@@ -1,4 +1,4 @@
-# CloudOps Dashboard
+##CloudOps Dashboard
 
 A cloud infrastructure monitoring and management dashboard built using React, Node.js, Express, PostgreSQL, and AWS.
 
@@ -80,6 +80,34 @@ cloudops-dashboard/
 └── README.md
 ```
 
+## Security
+- AWS IAM roles and least-privilege permissions
+- Environment variables for application secrets
+- Secure authentication and authorization 
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U["User / Browser"]
+    FE["React + Vite Frontend"]
+    API["Node.js + Express Backend"]
+    AUTH["JWT Authentication"]
+    DB[("PostgreSQL Database")]
+    SDK["AWS SDK"]
+    IAM["IAM Role"]
+    EC2["Amazon EC2"]
+    CW["Amazon CloudWatch"]
+
+    U --> FE
+    FE --> API
+    API --> AUTH
+    API --> DB
+    API --> SDK
+    IAM --> SDK
+    SDK <--> EC2
+    SDK <--> CW
+```
 ## Running Locally
 
 ### Backend
@@ -121,32 +149,3 @@ The deployment module currently tracks deployment records; it does not execute a
 **Mahek Gupta**
 
 Cloud and DevOps Engineering
-
-## Security
-- AWS IAM roles and least-privilege permissions
-- Environment variables for application secrets
-- Secure authentication and authorization 
-
-## Architecture
-
-```mermaid
-flowchart TD
-    U["User / Browser"]
-    FE["React + Vite Frontend"]
-    API["Node.js + Express Backend"]
-    AUTH["JWT Authentication"]
-    DB[("PostgreSQL Database")]
-    SDK["AWS SDK"]
-    IAM["IAM Role"]
-    EC2["Amazon EC2"]
-    CW["Amazon CloudWatch"]
-
-    U --> FE
-    FE --> API
-    API --> AUTH
-    API --> DB
-    API --> SDK
-    IAM --> SDK
-    SDK <--> EC2
-    SDK <--> CW
-```
