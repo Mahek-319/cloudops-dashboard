@@ -2,37 +2,7 @@
   CloudOps Dashboard
   Documentation reflects the code currently present on the main branch.
 -->
-
-<h1 align="center"> CloudOps Dashboard</h1>
-
-<h3 align="center">Your AWS infrastructure. One clear view.</h3>
-
-<p align="center">
-  Manage project settings and view AWS EC2 infrastructure<br>
-  through one authenticated cloud workspace.
-</p>
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19"></td>
-    <td align="center"><img src="https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22"></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white" alt="Express 5"></td>
-    <td align="center"><img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"></td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2"><img src="https://img.shields.io/badge/AWS-EC2%20Integration-FF9900?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS EC2 integration"></td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="#-features">✨ Features</a> ·
-  <a href="#-architecture">🏗️ Architecture</a> ·
-  <a href="#-getting-started">🚀 Setup</a> ·
-  <a href="#-security">🔐 Security</a> ·
-  <a href="#️-roadmap">🗺️ Roadmap</a>
-</p>
+![CloudOps Dashboard Banner](cloudops-banner.gif)
 
 ---
 
