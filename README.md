@@ -150,3 +150,20 @@ flowchart TD
     SDK <--> EC2
     SDK <--> CW
 ```
+---
+
+## Documentation
+
+Detailed project documentation is available in the [`docs/`](docs/) directory.
+
+| Documentation | Description |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Application architecture and components |
+| [Setup Guide](docs/SETUP.md) | Installation and local setup instructions |
+| [API Reference](docs/API.md) | Backend REST API endpoints |
+| [Database](docs/DATABASE.md) | PostgreSQL schema and relationships |
+| [AWS Configuration](docs/AWS_CONFIGURATION.md) | AWS services, IAM and permissions |
+| [Deployment Tracking](docs/DEPLOYMENTS.md) | Deployment records and status workflow |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Common issues and solutions |
+
+For installation instructions, start with the [Setup Guide](docs/SETUP.md).
