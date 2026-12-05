@@ -211,6 +211,7 @@ Detailed project documentation is available in the [`docs/`](docs/) directory.
 | [Database](docs/DATABASE.md) | PostgreSQL schema and relationships |
 | [AWS Configuration](docs/AWS_CONFIGURATION.md) | AWS services, IAM and permissions |
 | [Deployment Tracking](docs/DEPLOYMENTS.md) | Deployment records and status workflow |
+| [Docker Documentation](docs/DOCKER.md) | Docker resources and planned containerization approach |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Common issues and solutions |
 
 For installation instructions, start with the [Setup Guide](docs/SETUP.md).
