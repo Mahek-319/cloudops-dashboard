@@ -4,7 +4,7 @@
 
 # CloudOps Dashboard — Docker Resources
 
-Documentation and resources related to the Docker setup of CloudOps Dashboard.
+Containerization resources and Docker implementation details.
 
 </div>
 
@@ -13,21 +13,71 @@ Documentation and resources related to the Docker setup of CloudOps Dashboard.
 | File | Description |
 |---|---|
 | `cloudops-banner.gif.gif` | CloudOps Dashboard project banner |
+| `../docs/DOCKER.md` | Docker architecture, configuration and usage documentation |
 
-## 🚧 Docker Status
+## 🐳 Docker Implementation Status
 
-Docker configuration is not implemented yet.
+<badge>Implemented</badge>
 
-The following items are planned:
+| Component | Status |
+|---|---|
+| Backend Dockerfile | Completed |
+| Frontend Dockerfile | Completed |
+| Docker Compose | Completed |
+| Container networking | Configured |
+| Environment configuration | Configured |
+| Nginx reverse proxy | Configured |
+| Docker Hub images | Published |
+| EC2 deployment | Verified |
+| API health check | Verified |
 
-- [ ] Backend Dockerfile
-- [ ] Frontend Dockerfile
-- [ ] Docker Compose configuration
-- [ ] Container networking
-- [ ] Environment variable configuration
-- [ ] Container health checks
+## 🐳 Docker Hub Images
 
-See the [Docker Documentation](../docs/DOCKER.md) for details.
+Repository: https://hub.docker.com/r/mahek19/cloudops-dashboard
+
+- Backend: `mahek19/cloudops-dashboard:backend`
+- Frontend: `mahek19/cloudops-dashboard:frontend`
+
+## 🚀 Quick Start
+
+Configure the backend environment:
+
+```bash
+cp backend/.env.example backend/.env
+
+
+```
+
+Edit `backend/.env` with valid database credentials and a secure JWT secret before starting the application.
+
+Pull images and start containers:
+
+```bash
+sudo docker compose pull
+sudo docker compose up -d
+```
+
+Check running containers:
+
+```bash
+sudo docker compose ps
+```
+
+View application logs:
+
+```bash
+sudo docker compose logs -f
+```
+
+Stop containers:
+
+```bash
+sudo docker compose down
+```
+
+## 📚 Documentation
+
+See [Docker Documentation](../docs/DOCKER.md) for architecture, networking, environment configuration, health checks and additional commands.
 
 ---
 

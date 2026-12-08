@@ -1,0 +1,41 @@
+services:
+  backend:
+    image: mahek19/cloudops-dashboard:backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: "5000"
+      DB_HOST: host.docker.internal
+      DB_PORT: "5432"
+      FRONTEND_URL: http://localhost
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "5000"
+    networks:
+      - backend_net
+      - frontend_net
+
+  frontend:
+    image: mahek19/cloudops-dashboard:frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - frontend_net
+
+networks:
+  backend_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+  frontend_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24
