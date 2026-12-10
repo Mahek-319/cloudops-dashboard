@@ -128,4 +128,4 @@ GitHub Repository: https://github.com/Mahek-319/cloudops-dashboard
 
 ---
 **CloudOps Dashboard** — Build. Observe. Improve.
-:wq
+
